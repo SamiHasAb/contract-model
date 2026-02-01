@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Actor",
+  "type": "object",
+  "description": "Represents an actor such as an organisation or individual involved in a contract",
+  "properties": {
+    "actorCode": {
+      "type": "string"
+    },
+    "actorType": {
+      "$ref": "commonTypes.json#/$defs/actorType"
+    },
+    "status": {
+      "$ref": "commonTypes.json#/$defs/actorStatus"
+    },
+    "organisation": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "commonTypes.json#/$defs/languageAndText"
+        },
+        "contactDetails": {
+          "type": "array",
+          "items": {
+            "$ref": "commonTypes.json#/$defs/contactDetail"
+          }
+        }
+      }
+    },
+    "createdAt": {
+      "$ref": "commonTypes.json#/$defs/date"
+    },
+
+    "updatedAt": {
+      "$ref": "commonTypes.json#/$defs/date"
+    }
+  },
+  "required": ["actorCode", "actorType"]
+}

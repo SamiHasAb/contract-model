@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SlimActor",
+  "description": "Lightweight representation of an actor",
+  "type": "object",
+  "properties": {
+    "actorCode": {
+      "type": "string"
+    },
+    "actorType": {
+      "$ref": "commonTypes.json#/$defs/actorType"
+    },
+    "organisationNames": {
+      "$ref": "commonTypes.json#/$defs/languageAndText"
+    }
+  },
+  "required": ["actorCode", "actorType", "organisationNames"]
+}

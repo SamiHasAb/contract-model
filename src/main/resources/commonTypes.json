@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Common Types",
+  "$defs": {
+    "contactDetail": {
+      "javaType": "org.example.contractmodel.common.ContactDetail",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "isPublic": {
+          "type": "boolean"
+        }
+      }
+    },
+
+    "languageAndText": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "javaType": "org.example.contractmodel.common.LanguageAndText",
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+
+    "actorType": {
+      "javaType": "org.example.contractmodel.actor.ActorType",
+      "type": "string",
+      "enum": [
+        "LEGAL_ENTITY",
+        "NATURAL_PERSON"
+      ],
+      "description": "Defines whether the actor is an organisation or a natural person"
+    },
+
+    "actorStatus": {
+      "javaType": "org.example.contractmodel.actor.ActorStatus",
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "INACTIVE"
+      ],
+      "description": "Current lifecycle status of the actor"
+    },
+
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

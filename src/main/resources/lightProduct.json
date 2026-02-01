@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SlimProduct",
+  "description": "Lightweight representation of a product",
+  "type": "object",
+  "properties": {
+    "productCode": {
+      "type": "string"
+    },
+    "productName": {
+      "$ref": "commonTypes.json#/$defs/languageAndText"
+    },
+    "modelNumber": {
+      "type": "string"
+    }
+  },
+  "required": ["productCode", "productName"]
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Product",
+  "description": "Represents a product provided or owned by an actor",
+  "properties": {
+    "productCode": {
+      "type": "string"
+    },
+
+    "productName": {
+      "$ref": "commonTypes.json#/$defs/languageAndText"
+    },
+
+    "description": {
+      "$ref": "commonTypes.json#/$defs/languageAndText"
+    },
+
+    "modelNumber": {
+      "type": "string"
+    },
+
+    "modelName": {
+      "type": "string"
+    },
+
+    "brand": {
+      "type": "string"
+    },
+
+    "version": {
+      "type": "string"
+    },
+
+    "productCategory": {
+      "type": "string",
+      "description": "High-level classification of the product"
+    },
+
+    "productType": {
+      "type": "string",
+      "description": "Detailed type of the product"
+    },
+
+    "status": {
+      "type": "boolean",
+      "description": "Indicates whether the product is currently active"
+    },
+
+    "lifecycleStatus": {
+      "type": "string",
+      "description": "Lifecycle state such as DRAFT, ACTIVE, DISCONTINUED"
+    },
+
+    "releaseDate": {
+      "$ref": "commonTypes.json#/$defs/date"
+    },
+
+    "endOfLifeDate": {
+      "$ref": "commonTypes.json#/$defs/date"
+    },
+
+    "actorCode": {
+      "type": "string",
+      "description": "Reference to the owning or providing actor"
+    },
+
+    "specifications": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Key-value technical specifications"
+    },
+
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "createdAt": {
+      "$ref": "commonTypes.json#/$defs/date"
+    },
+
+    "updatedAt": {
+      "$ref": "commonTypes.json#/$defs/date"
+    }
+  },
+
+  "required": ["productCode", "productName", "actorCode"]
+}
